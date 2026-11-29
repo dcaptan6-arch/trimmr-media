@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your Trimmr profile is ready, Bryan</title>
+  <meta name="description" content="A preview of Bryan Prieto’s prebuilt Trimmr profile. Sign up to claim it.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/web/trimmr-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/web/trimmr-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --lime: oklch(82% .21 135);
+      --lime-hex: #84e040;
+      --lime-soft: oklch(93% .11 135);
+      --lime-soft-hex: #c8f9ae;
+      --ink: oklch(18% .03 145);
+      --ink-hex: #091509;
+      --background: oklch(99% .005 130);
+      --background-hex: #fbfcf9;
+      --card: #fff;
+      --secondary: oklch(96% .01 130);
+      --secondary-hex: #eff3ec;
+      --muted: oklch(45% .02 145);
+      --muted-hex: #4f584f;
+      --border: oklch(91% .01 130);
+      --border-hex: #dfe3dc;
+      --radius: .875rem;
+      --shadow: 0 12px 40px rgba(9, 21, 9, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--background, var(--background-hex)); color: var(--ink, var(--ink-hex)); font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    body { min-height: 100vh; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    .page {
+      width: min(430px, 100%);
+      margin: 0 auto;
+      background: var(--background, var(--background-hex));
+      padding-bottom: 6.5rem;
+      min-height: 100vh;
+      position: relative;
+    }
+    @media (min-width: 480px) {
+      body { background: var(--secondary, var(--secondary-hex)); }
+      .page {
+        margin: 24px auto 40px;
+        border: 1px solid var(--border, var(--border-hex));
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        min-height: auto;
+      }
+    }
+
+    /* Top bar */
+    header.nav {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 16px;
+      background: color-mix(in oklab, var(--background, var(--background-hex)) 86%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid color-mix(in oklab, var(--border, var(--border-hex)) 70%, transparent);
+    }
+    .nav-logo { height: 36px; width: auto; }
+    .preview-chip {
+      font-size: 11px; font-weight: 600; letter-spacing: .02em;
+      background: var(--secondary, var(--secondary-hex));
+      border: 1px solid var(--border, var(--border-hex));
+      border-radius: 999px; padding: 5px 10px; color: var(--muted, var(--muted-hex));
+    }
+
+    /* Ready banner */
+    .ready {
+      margin: 14px 16px 0;
+      background: var(--lime, var(--lime-hex));
+      color: var(--ink, var(--ink-hex));
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex; gap: 12px; align-items: flex-start;
+    }
+    .ready-icon {
+      flex: 0 0 32px; height: 32px; width: 32px; border-radius: 10px;
+      background: var(--ink, var(--ink-hex)); color: var(--lime, var(--lime-hex));
+      display: grid; place-items: center;
+    }
+    .ready h1 { font-size: 16px; line-height: 1.25; font-weight: 800; letter-spacing: -.02em; }
+    .ready p { margin-top: 3px; font-size: 12.5px; line-height: 1.4; opacity: .85; }
+
+    /* Cover + profile */
+    .hero { position: relative; margin-top: 14px; z-index: 0; }
+    .cover { width: 100%; height: 200px; object-fit: cover; object-position: center 30%; display: block; }
+    @media (min-width: 480px) { .cover { border-radius: 0; } }
+    .profile-block { padding: 0 16px 8px; }
+    .avatar-row { display: flex; align-items: flex-end; justify-content: space-between; margin-top: -48px; position: relative; z-index: 2; }
+    .avatar {
+      width: 92px; height: 92px; border-radius: 50%;
+      object-fit: cover; object-position: center 15%;
+      border: 4px solid var(--background, var(--background-hex));
+      background: #ddd; box-shadow: 0 4px 16px rgba(9,21,9,.18);
+      position: relative; z-index: 2;
+    }
+    .ig {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600; color: var(--muted, var(--muted-hex));
+      text-decoration: none; margin-bottom: 8px;
+      border: 1px solid var(--border, var(--border-hex));
+      background: var(--card); border-radius: 999px; padding: 6px 10px;
+    }
+    .ig:hover { background: var(--secondary, var(--secondary-hex)); }
+    .name { margin-top: 10px; font-size: 26px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+    .meta { margin-top: 6px; font-size: 14px; color: var(--muted, var(--muted-hex)); font-weight: 500; }
+    .meta strong { color: var(--ink, var(--ink-hex)); font-weight: 600; }
+    .addr { margin-top: 4px; font-size: 13px; color: var(--muted, var(--muted-hex)); line-height: 1.4; }
+    .bio { margin-top: 12px; font-size: 13.5px; line-height: 1.55; color: color-mix(in oklab, var(--ink, var(--ink-hex)) 82%, var(--muted, var(--muted-hex))); }
+
+    /* Buttons */
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; height: 52px; border-radius: 12px; text-decoration: none;
+      font-weight: 700; font-size: 15.5px; letter-spacing: -.01em;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--lime, var(--lime-hex)); color: var(--ink, var(--ink-hex)); box-shadow: 0 8px 20px color-mix(in oklab, var(--lime, var(--lime-hex)) 45%, transparent); }
+    .btn-dark { background: var(--ink, var(--ink-hex)); color: #fff; }
+    .pad { padding: 16px; }
+
+    /* Rating badge */
+    .rating {
+      display: flex; align-items: center; gap: 12px;
+      margin: 0 16px; padding: 12px 14px;
+      background: var(--card); border: 1px solid var(--border, var(--border-hex));
+      border-radius: 16px; text-decoration: none;
+    }
+    .rating:hover { border-color: color-mix(in oklab, var(--lime, var(--lime-hex)) 50%, var(--border, var(--border-hex))); }
+    .stars { color: #d4a017; letter-spacing: 1px; font-size: 14px; line-height: 1; }
+    .rating h2 { font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
+    .rating p { font-size: 12px; color: var(--muted, var(--muted-hex)); margin-top: 2px; }
+    .verified {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 700; color: var(--ink, var(--ink-hex));
+      background: var(--lime-soft, var(--lime-soft-hex));
+      border-radius: 999px; padding: 3px 8px; margin-top: 6px;
+    }
+    .chev { margin-left: auto; color: var(--muted, var(--muted-hex)); }
+
+    /* Zero commission */
+    .zero {
+      margin: 12px 16px 0; padding: 16px;
+      background: var(--ink, var(--ink-hex)); color: #f7faf4;
+      border-radius: 16px;
+    }
+    .zero .badge {
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .06em;
+      text-transform: uppercase; background: var(--lime, var(--lime-hex)); color: var(--ink, var(--ink-hex));
+      border-radius: 999px; padding: 3px 8px;
+    }
+    .zero h2 { margin-top: 8px; font-size: 22px; font-weight: 800; letter-spacing: -.03em; }
+    .zero p { margin-top: 6px; font-size: 13.5px; line-height: 1.5; color: rgba(247,250,244,.78); }
+
+    /* Sections */
+    section.block { padding: 22px 16px 0; }
+    .section-kicker {
+      font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--muted, var(--muted-hex));
+    }
+    .section-title { margin-top: 4px; font-size: 20px; font-weight: 800; letter-spacing: -.03em; }
+    .section-copy { margin-top: 8px; font-size: 13.5px; line-height: 1.55; color: var(--muted, var(--muted-hex)); }
+
+    /* Video feed */
+    .feed {
+      display: flex; gap: 10px; overflow-x: auto; padding: 14px 16px 6px;
+      scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .feed::-webkit-scrollbar { display: none; }
+    .reel {
+      flex: 0 0 148px; height: 220px; border-radius: 16px; overflow: hidden;
+      position: relative; scroll-snap-align: start; background: #1a1a1a;
+    }
+    .reel img { width: 100%; height: 100%; object-fit: cover; }
+    .reel .scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.55) 0%, rgba(0,0,0,.05) 45%, rgba(0,0,0,.15) 100%);
+    }
+    .play {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(255,255,255,.92); display: grid; place-items: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,.25);
+    }
+    .reel-label {
+      position: absolute; left: 10px; right: 10px; bottom: 10px;
+      color: #fff; font-size: 11px; font-weight: 600;
+    }
+    .reel.add {
+      background: var(--secondary, var(--secondary-hex));
+      border: 1.5px dashed color-mix(in oklab, var(--border, var(--border-hex)) 20%, var(--muted, var(--muted-hex)));
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      color: var(--muted, var(--muted-hex)); text-align: center; padding: 16px;
+    }
+    .reel.add .plus {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--card); border: 1px solid var(--border, var(--border-hex));
+      display: grid; place-items: center; font-size: 24px; font-weight: 500; color: var(--ink, var(--ink-hex));
+    }
+    .reel.add span { font-size: 12px; font-weight: 600; line-height: 1.3; }
+
+    /* Services */
+    .svc-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .svc {
+      display: grid; grid-template-columns: 1fr auto; gap: 2px 12px;
+      background: var(--card); border: 1px solid var(--border, var(--border-hex));
+      border-radius: 14px; padding: 13px 14px;
+    }
+    .svc h3 { font-size: 14.5px; font-weight: 700; letter-spacing: -.01em; }
+    .svc h3 { grid-column: 1; grid-row: 1; }
+    .svc .price { grid-column: 2; grid-row: 1; font-size: 15px; font-weight: 800; letter-spacing: -.02em; text-align: right; }
+    .svc .desc { grid-column: 1; grid-row: 2; font-size: 12px; color: var(--muted, var(--muted-hex)); line-height: 1.4; }
+    .svc .mins { grid-column: 2; grid-row: 2; font-size: 12px; color: var(--muted, var(--muted-hex)); text-align: right; align-self: start; }
+
+    /* Hours */
+    .hours { margin-top: 14px; background: var(--card); border: 1px solid var(--border, var(--border-hex)); border-radius: 16px; overflow: hidden; }
+    .hours li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 14px; font-size: 13.5px; list-style: none; border-bottom: 1px solid var(--border, var(--border-hex)); }
+    .hours li:last-child { border-bottom: 0; }
+    .hours .day { font-weight: 600; }
+    .hours .time { color: var(--muted, var(--muted-hex)); text-align: right; }
+    .hours .closed { color: #9aa39a; }
+    .hours-note { margin-top: 10px; font-size: 12.5px; line-height: 1.45; color: var(--muted, var(--muted-hex)); }
+
+    /* Import note */
+    .import-note {
+      margin: 16px 16px 0; padding: 14px;
+      background: var(--lime-soft, var(--lime-soft-hex));
+      border-radius: 14px; font-size: 13px; line-height: 1.5;
+    }
+    .import-note strong { font-weight: 700; }
+
+    /* Bottom CTA card */
+    .claim-card {
+      margin: 22px 16px 0; padding: 20px 16px 16px;
+      background: var(--card); border: 1px solid var(--border, var(--border-hex));
+      border-radius: 20px; text-align: center;
+    }
+    .claim-card h2 { font-size: 20px; font-weight: 800; letter-spacing: -.03em; }
+    .claim-card p { margin: 8px 0 16px; font-size: 13.5px; line-height: 1.5; color: var(--muted, var(--muted-hex)); }
+
+    footer {
+      margin-top: 28px; padding: 22px 16px 24px;
+      background: var(--ink, var(--ink-hex)); color: rgba(247,250,244,.78);
+      font-size: 11.5px; line-height: 1.55; hyphens: none;
+    }
+    footer .wordmark { height: 44px; width: auto; margin-bottom: 12px; }
+    footer a { color: var(--lime, var(--lime-hex)); text-underline-offset: 2px; }
+    footer .fine { margin-top: 10px; color: rgba(247,250,244,.5); }
+
+    /* Sticky claim bar */
+    .sticky-claim {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: color-mix(in oklab, var(--background, var(--background-hex)) 90%, transparent);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border, var(--border-hex));
+    }
+    @media (min-width: 480px) {
+      .sticky-claim {
+        left: 50%; transform: translateX(-50%);
+        width: 430px; border-radius: 0 0 28px 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="nav">
+      <a href="https://www.trimmr-app.com/" aria-label="Trimmr home">
+        <img class="nav-logo" src="assets/web/trimmr-logo.png" alt="Trimmr">
+      </a>
+      <span class="preview-chip">Preview</span>
+    </header>
+
+    <div class="ready">
+      <div class="ready-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Your Trimmr profile is ready, Bryan</h1>
+        <p>We pre-filled this from your public Booksy page. Claim it and it’s yours.</p>
+      </div>
+    </div>
+
+    <div class="hero">
+      <img class="cover" src="assets/web/cover.jpg" alt="Bryan Prieto cutting hair in the chair">
+    </div>
+
+    <div class="profile-block">
+      <div class="avatar-row">
+        <img class="avatar" src="assets/web/profile.jpg" alt="Bryan Prieto">
+        <a class="ig" href="https://www.instagram.com/barberpulse_559/" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+          </svg>
+          @barberpulse_559
+        </a>
+      </div>
+      <h2 class="name">Bryan Prieto</h2>
+      <p class="meta"><strong>Barber · Mobile barber</strong> · Fresno, CA</p>
+      <p class="addr">1929 Fulton Street, Suite #102, Fresno, CA 93721</p>
+      <p class="bio">A barber and mobile barber who takes his time so clients leave looking their best.</p>
+    </div>
+
+    <div class="pad" style="padding-top:12px;padding-bottom:4px;">
+      <a class="btn btn-primary" href="https://www.trimmr-app.com/sign-up?redirect=%2Fbecome-a-barber">Claim my profile</a>
+    </div>
+
+    <a class="rating" href="https://booksy.com/en-us/69730_bryan-prieto_barber-shop_134639_fresno" target="_blank" rel="noopener noreferrer">
+      <div>
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <h2>5.0 stars, 437 reviews</h2>
+        <span class="verified">Verified on Booksy</span>
+      </div>
+      <span class="chev" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+
+    <div class="zero">
+      <span class="badge">0% commission</span>
+      <h2>Keep every dollar you charge.</h2>
+      <p>Trimmr isn’t just a booking app — and it never takes a cut of your bookings. One flat monthly subscription. Your prices stay yours.</p>
+    </div>
+
+    <section class="block">
+      <p class="section-kicker">For clients who haven’t met you yet</p>
+      <h2 class="section-title">Your video feed</h2>
+      <p class="section-copy">Trimmr uses video discovery to introduce barbers to new clients. This is where your clips would appear — a scrollable feed of your work, not just a booking button.</p>
+    </section>
+
+    <div class="feed" aria-label="Placeholder video tiles for your reels">
+      <article class="reel">
+        <img src="assets/web/work2.jpg" alt="Fresh fade in progress">
+        <div class="scrim"></div>
+        <div class="play" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="var(--ink-hex,#091509)"><path d="M5 3.2v9.6L13 8 5 3.2z"/></svg>
+        </div>
+        <div class="reel-label">Your work · placeholder reel</div>
+      </article>
+      <article class="reel">
+        <img src="assets/web/work3.jpg" alt="Beard and fade lineup">
+        <div class="scrim"></div>
+        <div class="play" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="var(--ink-hex,#091509)"><path d="M5 3.2v9.6L13 8 5 3.2z"/></svg>
+        </div>
+        <div class="reel-label">Your work · placeholder reel</div>
+      </article>
+      <article class="reel">
+        <img src="assets/web/work8.jpg" alt="Completed textured crop">
+        <div class="scrim"></div>
+        <div class="play" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="var(--ink-hex,#091509)"><path d="M5 3.2v9.6L13 8 5 3.2z"/></svg>
+        </div>
+        <div class="reel-label">Your work · placeholder reel</div>
+      </article>
+      <article class="reel">
+        <img src="assets/web/work7.jpg" alt="Crisp mid fade">
+        <div class="scrim"></div>
+        <div class="play" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="var(--ink-hex,#091509)"><path d="M5 3.2v9.6L13 8 5 3.2z"/></svg>
+        </div>
+        <div class="reel-label">Your work · placeholder reel</div>
+      </article>
+      <article class="reel add" aria-label="Add your first reel after you sign up">
+        <div class="plus">+</div>
+        <span>Add your first reel after you claim this profile</span>
+      </article>
+    </div>
+
+    <section class="block">
+      <p class="section-kicker">Menu</p>
+      <h2 class="section-title">Services &amp; prices</h2>
+      <div class="svc-list">
+        <article class="svc">
+          <h3>Haircut and Beard</h3>
+          <div class="price">$40</div>
+          <div class="mins">35 min</div>
+        </article>
+        <article class="svc">
+          <h3>All haircuts</h3>
+          <div class="price">$35</div>
+          <div class="mins">35 min</div>
+        </article>
+        <article class="svc">
+          <h3>Line up</h3>
+          <div class="price">$25</div>
+          <p class="desc">Line up forehead and the back of the neck only</p>
+          <div class="mins">20 min</div>
+        </article>
+        <article class="svc">
+          <h3>Black Mask</h3>
+          <div class="price">$15</div>
+          <div class="mins">30 min</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block">
+      <p class="section-kicker">Availability</p>
+      <h2 class="section-title">Hours</h2>
+      <ul class="hours">
+        <li><span class="day">Monday</span><span class="time">10:00 AM – 7:00 PM</span></li>
+        <li><span class="day">Tuesday</span><span class="time">11:00 AM – 6:00 PM</span></li>
+        <li><span class="day">Wednesday</span><span class="time">9:00 AM – 7:00 PM</span></li>
+        <li><span class="day">Thursday</span><span class="time">9:00 AM – 5:00 PM<br>6:55 PM – 7:00 PM</span></li>
+        <li><span class="day">Friday</span><span class="time">9:00 AM – 7:00 PM</span></li>
+        <li><span class="day">Saturday</span><span class="time">9:00 AM – 5:00 PM</span></li>
+        <li><span class="day">Sunday</span><span class="time closed">Closed</span></li>
+      </ul>
+      <p class="hours-note">Appointments scheduled before or after hours are an additional $10. House calls are available — details as listed on the public Booksy page.</p>
+    </section>
+
+    <div class="import-note">
+      <strong>Bring your reviews with you.</strong> Your 5.0 rating and review count are shown here, with a link back to Booksy. After you sign up and claim this profile, you can import your reviews so clients see them on Trimmr too.
+    </div>
+
+    <div class="claim-card">
+      <h2>This profile is ready for you</h2>
+      <p>Create your free Trimmr account to claim it. Your services, hours, and details are already filled in. Then add reels so new clients can find you in the feed.</p>
+      <a class="btn btn-primary" href="https://www.trimmr-app.com/sign-up?redirect=%2Fbecome-a-barber">Claim my profile</a>
+    </div>
+
+    <footer>
+      <img class="wordmark" src="assets/web/trimmr-wordmark-white.png" alt="Trimmr">
+      <p>Details on this preview were taken from Bryan Prieto’s public Booksy page. <a href="https://booksy.com/en-us/69730_bryan-prieto_barber-shop_134639_fresno" target="_blank" rel="noopener noreferrer">View the original Booksy page</a>.</p>
+      <p class="fine">Individual Booksy review text is not copied here. This is a sample preview — claiming the profile takes you to Trimmr sign-up and does not book an appointment. Questions: <a href="mailto:support@trimmr-app.com">support@trimmr-app.com</a></p>
+    </footer>
+  </div>
+
+  <div class="sticky-claim">
+    <a class="btn btn-primary" href="https://www.trimmr-app.com/sign-up?redirect=%2Fbecome-a-barber">Claim my profile</a>
+  </div>
+</body>
+</html>
